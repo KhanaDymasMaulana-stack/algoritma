@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Media pembelajaran interaktif algoritma dan pemrograman dasar untuk siswa SMK RPL.">
+  <title>AlgoLearn — Interactive Coding Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#beranda" data-page="beranda">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span><b>AlgoLearn</b><small>Belajar · Praktik · Raih Nilai</small></span>
+      </a>
+      <div class="side-progress">
+        <div class="progress-head"><span>Progress belajar</span><b id="progressPercent">0%</b></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <small id="progressCaption">Yuk mulai belajar hari ini!</small>
+      </div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <a href="#beranda" class="nav-link active" data-page="beranda"><span>⌂</span> Beranda</a>
+        <a href="#tujuan" class="nav-link" data-page="tujuan"><span>◎</span> Tujuan Pembelajaran</a>
+        <a href="#materi" class="nav-link" data-page="materi"><span>▤</span> Materi</a>
+        <a href="#panduan" class="nav-link" data-page="panduan"><span>ⓘ</span> Panduan
+        <a href="#simulasi" class="nav-link" data-page="simulasi"><span>◇</span> Simulasi</a>
+        <a href="#coding" class="nav-link" data-page="coding"><span>⌘</span> Coding Playground</a>
+        <a href="#latihan" class="nav-link" data-page="latihan"><span>✎</span> Latihan Soal</a>
+        <a href="#evaluasi" class="nav-link" data-page="evaluasi"><span>★</span> Evaluasi</a>
+        <a href="#profil" class="nav-link" data-page="profil"><span>♙</span> Profil</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-icon">✦</span><b>Tips belajar</b><p>Pelajari materi secara berurutan, lalu coba latihan agar makin paham.</p></div>
+        <small>Media pembelajaran · SMK RPL</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Ruang belajar <span>/</span> <b id="pageLabel">Beranda</b></div>
+        <div class="top-actions"><span class="status-pill"><i></i> Mode belajar</span><button class="theme-btn" id="themeBtn" aria-label="Ganti tema">☼</button></div>
+      </header>
+
+      <section class="page active" id="page-beranda">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><i></i> MEDIA PEMBELAJARAN INTERAKTIF · SMK RPL</span>
+            <h1 id="welcomeGreeting">Belajar logika,<br><em>bangun masa depan.</em></h1>
+            <p>Kenali algoritma dan kuasai dasar pemrograman Python melalui materi ringkas, simulasi, dan latihan interaktif.</p>
+            <div class="hero-actions"><button class="btn btn-primary" data-go="materi">Mulai belajar <span>→</span></button><button class="btn btn-ghost" data-go="tujuan">Lihat tujuan</button></div>
+            <div class="hero-note"><span class="avatar-stack"><i>⌘</i><i>01</i><i>Py</i></span><span>Belajar bertahap, praktik langsung, pahami konsepnya.</span></div>
+          </div>
+          <div class="hero-art">
+            <div class="art-glow"></div><div class="code-window"><div class="window-top"><i></i><i></i><i></i><span>hello_world.py</span></div><pre><b>def</b> sapa(nama):
+  <b>print</b>(<strong>"Halo, "</strong> + nama)
+
+sapa(<strong>"Programmer!"</strong>)
+<span class="code-output">▶ Halo, Programmer!</span></pre></div>
+            <div class="float-card float-one"><span>⌘</span><div><b>Berpikir logis</b><small>Mulai dari algoritma</small></div></div>
+            <div class="float-card float-two"><span>Py</span><div><b>Python dasar</b><small>Belajar sambil praktik</small></div></div>
+            <div class="hero-orbit">✦</div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon blue">▤</span><div><b id="statCompleted">0/6</b><small>Bab diselesaikan</small></div></article>
+          <article class="stat-card"><span class="stat-icon purple">⚡</span><div><b id="statXP">0 XP</b><small id="statLevel">Level 1 · Pemula</small></div></article>
+          <article class="stat-card"><span class="stat-icon orange">✎</span><div><b id="statPractice">0</b><small>Latihan dijawab</small></div></article>
+          <article class="stat-card"><span class="stat-icon green">★</span><div><b id="statScore">—</b><small>Nilai evaluasi terakhir</small></div></article>
+          <article class="stat-card"><span class="stat-icon orange">🔥</span><div><b id="statStreak">0 hari</b><small>Learning streak</small></div></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">MULAI DARI SINI</span><h2>Jalur pembelajaran</h2></div><button class="text-btn" data-go="materi">Lihat semua materi →</button></div>
+        <div class="path-grid" id="homeLessons"></div>
+        <div class="dashboard-lower">
+          <article class="panel"><div class="panel-title"><div><span class="eyebrow">PENCAPAIAN</span><h2>Badge kamu</h2></div><span class="panel-icon">🏅</span></div><div id="homeBadges" class="badge-grid"></div></article>
+          <article class="panel"><div class="panel-title"><div><span class="eyebrow">LANGKAH SELANJUTNYA</span><h2>Rekomendasi belajar</h2></div><span class="panel-icon">✦</span></div><p id="nextRecommendation" class="muted">Mulai dari bab pertama untuk membangun fondasi.</p><button class="btn btn-primary" id="continueLearning">Lanjutkan belajar →</button></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-tujuan">
+        <div class="page-intro"><span class="eyebrow">ARAH PEMBELAJARAN</span><h1>Tujuan pembelajaran</h1><p>Setelah mengikuti pembelajaran ini, siswa diharapkan mampu memahami konsep dasar algoritma dan menerapkannya dalam program sederhana.</p></div>
+        <div class="goal-layout">
+          <article class="goal-feature"><span class="big-icon">◎</span><h2>Capaian pembelajaran</h2><p>Peserta didik memahami proses berpikir komputasional, menyusun algoritma, serta menerjemahkan solusi sederhana ke dalam bentuk program menggunakan bahasa pemrograman.</p><div class="goal-tags"><span>Berpikir komputasional</span><span>Problem solving</span><span>Pemrograman dasar</span></div></article>
+          <div class="goal-list"><h2>Tujuan khusus</h2>
+            <div class="goal-item"><b>01</b><div><strong>Memahami algoritma</strong><p>Menjelaskan pengertian, tujuan, dan karakteristik algoritma.</p></div></div>
+            <div class="goal-item"><b>02</b><div><strong>Membuat flowchart</strong><p>Mengenali simbol dan menyusun alur penyelesaian masalah.</p></div></div>
+            <div class="goal-item"><b>03</b><div><strong>Menulis pseudocode</strong><p>Menggambarkan langkah program dengan bahasa sederhana.</p></div></div>
+            <div class="goal-item"><b>04</b><div><strong>Membuat program Python</strong><p>Menggunakan variabel, operator, percabangan, dan perulangan.</p></div></div>
+          </div>
+        </div>
+        <div class="notice"><b>Catatan kurikulum</b><p>Materi ini disusun sebagai pengantar pembelajaran dasar pemrograman untuk konteks SMK RPL. Guru perlu mencocokkan kembali urutan dan kedalaman materi dengan dokumen kurikulum serta ATP yang digunakan sekolah.</p></div>
+      </section>
+
+      <section class="page" id="page-materi">
+        <div class="page-intro"><span class="eyebrow">KONTEN PEMBELAJARAN</span><h1>Materi pembelajaran</h1><p>Pilih bab untuk mulai belajar. Selesaikan materi secara berurutan agar konsepnya lebih mudah dipahami.</p></div>
+        <div class="lesson-search"><label for="lessonSearch">Cari materi</label><input id="lessonSearch" type="search" placeholder="Cari algoritma, variabel, if-else, perulangan…" autocomplete="off"><small id="searchHint">Ketik kata kunci untuk menemukan bab yang sesuai.</small></div><div class="lesson-layout"><div class="lesson-list" id="lessonList"></div><article class="lesson-view" id="lessonView"><div class="empty-state"><span>▤</span><h2>Pilih materi terlebih dahulu</h2><p>Konten pembelajaran akan tampil di area ini.</p></div></article></div>
+      </section>
+
+      <section class="page" id="page-panduan">
+        <div class="page-intro"><span class="eyebrow">MULAI MENGGUNAKAN ALGOLEARN</span><h1>Panduan penggunaan</h1><p>Ikuti langkah berikut agar kegiatan belajar lebih terarah.</p></div>
+        <div class="guide-grid">
+          <article class="panel"><h2>01 · Dashboard</h2><p>Dashboard menampilkan ringkasan bab selesai, XP, latihan, nilai evaluasi, dan rekomendasi belajar. Gunakan tombol <b>Lanjutkan belajar</b> untuk membuka materi berikutnya.</p></article>
+          <article class="panel"><h2>02 · Materi</h2><p>Buka menu Materi, pilih salah satu dari enam bab, baca penjelasan secara berurutan, amati contoh, lalu kerjakan cek pemahaman. Tekan <b>Tandai materi selesai</b> setelah mempelajarinya.</p></article>
+          <article class="panel"><h2>03 · Simulasi</h2><p>Gunakan Laboratorium Algoritma untuk menyusun urutan langkah dan mencoba alur keputusan genap atau ganjil. Baca feedback setelah menekan tombol periksa atau jalankan.</p></article>
+          <article class="panel"><h2>04 · Coding Playground</h2><p>Tulis kode Python pada editor, lalu tekan <b>Jalankan</b> atau gunakan Ctrl+Enter. Runtime Python dimuat melalui internet saat pertama kali digunakan. Gunakan contoh kode dan tantangan untuk berlatih.</p></article>
+          <article class="panel"><h2>05 · Latihan soal</h2><p>Pilih bab pada bagian latihan, jawab soal satu per satu, lalu baca pembahasan. Jawaban latihan tersimpan pada browser yang sama.</p></article>
+          <article class="panel"><h2>06 · Evaluasi</h2><p>Kerjakan 15 soal pilihan ganda. Kamu dapat berpindah soal dan mengubah jawaban sebelum menyelesaikan evaluasi. Nilai minimal kelulusan adalah 70.</p></article>
+          <article class="panel"><h2>07 · Progres belajar</h2><p>Progres, XP, badge, tema, profil, dan riwayat nilai disimpan di localStorage browser. Data tidak otomatis berpindah ke perangkat lain.</p></article>
+        </div>
+      </section>
+      <section class="page" id="page-simulasi">
+        <div class="page-intro"><span class="eyebrow">BELAJAR DENGAN PRAKTIK</span><h1>Laboratorium algoritma</h1><p>Coba susun langkah algoritma dan lihat bagaimana sebuah keputusan digambarkan dalam flowchart.</p></div>
+        <div class="sim-grid">
+          <article class="panel"><div class="panel-title"><div><span class="eyebrow">SIMULASI 01</span><h2>Susun algoritma</h2></div><span class="panel-icon">↕</span></div><p class="muted">Susun langkah untuk menentukan apakah sebuah bilangan termasuk genap atau ganjil.</p><div class="sortable-list" id="sortableList"></div><div class="panel-actions"><button class="btn btn-ghost" id="shuffleSteps">Acak langkah</button><button class="btn btn-primary" id="checkSteps">Periksa urutan</button></div><p class="feedback" id="stepFeedback" aria-live="polite"></p></article>
+          <article class="panel"><div class="panel-title"><div><span class="eyebrow">SIMULASI 02</span><h2>Flowchart keputusan</h2></div><span class="panel-icon">◇</span></div><p class="muted">Masukkan angka, lalu jalankan alur keputusan sederhana.</p><div class="flow-demo"><div class="flow-node start">Mulai</div><div class="flow-arrow">↓</div><div class="flow-node input">Masukkan angka</div><div class="flow-arrow">↓</div><div class="flow-node decision">Angka % 2 = 0?</div><div class="flow-branches"><div><small>YA</small><div class="flow-node result">Genap</div></div><div><small>TIDAK</small><div class="flow-node result alt">Ganjil</div></div></div><div class="flow-arrow">↓</div><div class="flow-node start">Selesai</div></div><div class="inline-input"><input type="number" id="flowNumber" placeholder="Contoh: 12"><button class="btn btn-primary" id="runFlow">Jalankan</button></div><p class="feedback" id="flowFeedback" aria-live="polite"></p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-coding">
+        <div class="page-intro"><span class="eyebrow">RUANG EKSPERIMEN</span><h1>Coding Playground</h1><p>Tulis, ubah, dan jalankan kode Python langsung di browser. Runtime Python dimuat saat pertama kali digunakan.</p></div>
+        <div class="playground-layout">
+          <article class="panel playground-editor"><div class="panel-title"><div><span class="eyebrow">EDITOR PYTHON</span><h2>main.py</h2></div><span class="panel-icon">🐍</span></div>
+            <label class="editor-label" for="codeEditor">Kode program</label><div class="code-editor-wrap"><div id="codeLineNumbers" aria-hidden="true">1</div><pre id="codeHighlight" aria-hidden="true"><code class="language-python"></code></pre><textarea id="codeEditor" spellcheck="false" aria-label="Editor kode Python">nama = "Dymas"
+angka_pertama = 12
+angka_kedua = 8
+
+print("Halo,", nama)
+print("Hasil penjumlahan:", angka_pertama + angka_kedua)</textarea></div>
+            <div class="editor-actions"><button class="btn btn-primary" id="runCode">▶ Jalankan</button><button class="btn btn-ghost" id="resetCode">Reset</button><button class="btn btn-ghost" id="copyCode">Salin kode</button><span id="pythonStatus" class="runtime-status">Python belum dimuat</span></div>
+          </article>
+          <article class="panel output-panel"><div class="panel-title"><div><span class="eyebrow">HASIL EKSEKUSI</span><h2>Output</h2></div><span class="panel-icon">▣</span></div><div class="output-toolbar"><button class="btn btn-ghost" id="clearOutput" type="button">Bersihkan output</button></div><pre id="codeOutput" class="code-output-area">Output program akan muncul di sini.</pre>
+            <h3 class="subheading">Contoh kode</h3><div class="example-list"><button data-example="hello">Menampilkan teks</button><button data-example="math">Operasi hitung</button><button data-example="condition">Percabangan</button><button data-example="loop">Perulangan</button></div>
+            <div class="challenge-box"><b>🎯 Tantangan coding bertingkat</b><p id="challengePrompt">Pemula: buat variabel nama dan tampilkan menggunakan print().</p><div class="challenge-actions"><button class="btn btn-ghost" id="challengeHint">Lihat petunjuk</button><button class="btn btn-ghost" id="challengeSolution">Lihat solusi</button><button class="btn btn-primary" id="challengeNext">Tantangan berikutnya →</button></div><p id="challengeFeedback" class="feedback" aria-live="polite"></p></div>
+          </article>
+        </div>
+        <p class="runtime-note">Catatan: Playground menggunakan Pyodide (Python sungguhan di browser). Koneksi internet diperlukan saat runtime pertama kali dimuat. Kode dijalankan secara lokal di browser, bukan dikirim ke server.</p>
+      </section>
+
+      <section class="page" id="page-latihan">
+        <div class="page-intro"><span class="eyebrow">UJI PEMAHAMAN</span><h1>Latihan soal</h1><p>Kerjakan latihan per bab. Pilih jawaban yang paling tepat dan baca pembahasannya.</p></div>
+        <div class="practice-layout"><div class="practice-sidebar"><h3>Pilih bab</h3><div id="practiceTabs"></div></div><article class="question-card" id="practiceCard"></article></div>
+      </section>
+
+      <section class="page" id="page-evaluasi">
+        <div class="page-intro"><span class="eyebrow">PENILAIAN AKHIR</span><h1>Evaluasi pembelajaran</h1><p>Uji pemahamanmu dari seluruh materi. Evaluasi terdiri dari 15 soal pilihan ganda. Nilai minimal 70 untuk dinyatakan lulus.</p></div>
+        <article class="exam-card" id="examCard"><div class="exam-start"><span class="exam-icon">★</span><h2>Siap menguji pemahamanmu?</h2><p>Pastikan kamu sudah mempelajari keenam bab. Jawablah setiap pertanyaan dengan teliti.</p><ul><li>15 soal pilihan ganda</li><li>Nilai dihitung otomatis</li><li>Nilai minimal 70 untuk lulus</li><li>Jika belum lulus, kamu dapat mengulangi evaluasi</li></ul><button class="btn btn-primary" id="startExam">Mulai evaluasi <span>→</span></button></div></article>
+      </section>
+
+      <section class="page" id="page-profil">
+        <div class="page-intro"><span class="eyebrow">TENTANG MEDIA</span><h1>Profil media pembelajaran</h1><p>Kenali tujuan dan identitas pengembangan media AlgoLearn.</p></div>
+        <div class="profile-card"><div class="profile-symbol">&lt;/&gt;</div><div><span class="eyebrow">MEDIA PEMBELAJARAN DIGITAL</span><h2>AlgoLearn</h2><p>AlgoLearn merupakan media pembelajaran interaktif yang dirancang untuk membantu siswa SMK jurusan Rekayasa Perangkat Lunak mengenal algoritma dan pemrograman dasar melalui materi, simulasi, serta evaluasi.</p></div></div>
+        <div class="profile-details"><label>Nama siswa<input id="studentName" placeholder="Nama yang ditampilkan di dashboard"></label><label>Nama pengembang<input id="developerName" placeholder="Masukkan nama pengembang"></label><label>Institusi / kelas<input id="developerClass" placeholder="Contoh: PTI / Kelas ..."></label><button class="btn btn-primary" id="saveProfile">Simpan identitas</button><p class="feedback" id="profileFeedback"></p></div>
+        <div class="notice"><b>Pengembangan menggunakan model ADDIE</b><p><strong>Analysis:</strong> menganalisis kebutuhan belajar. <strong>Design:</strong> merancang tujuan, materi, dan tampilan. <strong>Development:</strong> membuat website. <strong>Implementation:</strong> mengujicobakan media kepada pengguna. <strong>Evaluation:</strong> menilai dan memperbaiki media berdasarkan hasil uji coba.</p></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 AlgoLearn · Media Pembelajaran SMK RPL</span><span>Dibuat untuk belajar lebih terarah <b>✦</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/python.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

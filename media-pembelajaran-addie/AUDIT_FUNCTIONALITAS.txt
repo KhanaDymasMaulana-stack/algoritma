@@ -1,0 +1,85 @@
+LAPORAN AUDIT FUNGSIONALITAS ALGOLEARN
+======================================
+
+PERUBAHAN UTAMA
+---------------
+1. Menyatukan pengendali JavaScript agar fungsi lama dan fungsi upgrade tidak
+   saling menimpa.
+2. Memperbaiki navigasi halaman, kartu materi, lanjutkan belajar, menu mobile,
+   serta navigasi bab.
+3. Menambahkan kontrol naik/turun untuk aktivitas susun algoritma.
+4. Memastikan praktik bab memberi feedback dan XP tidak berulang.
+5. Memperbaiki latihan per bab agar setiap bab memiliki kelompok soal yang
+   relevan; jawaban dan kemajuan soal tersimpan secara lokal.
+6. Memperbaiki alur evaluasi 15 soal, tombol sebelumnya/selanjutnya, hitung
+   nilai, status kelulusan >= 70, riwayat evaluasi, rekomendasi materi, dan
+   tombol ulangi yang mengosongkan jawaban.
+7. Menambahkan Clear Output, Copy Code fallback, Reset, template, Tab indent,
+   dan Ctrl+Enter pada Coding Playground.
+8. Menyimpan preferensi tema, profil, progres, XP, aktivitas, jawaban latihan,
+   nilai terakhir, serta riwayat evaluasi di localStorage.
+
+HASIL VALIDASI YANG DAPAT DILAKUKAN DI LINGKUNGAN INI
+----------------------------------------------------
+[PASS] node --check js/script.js
+[PASS] Pemeriksaan struktur HTML melalui parser HTML.
+[PASS] Tidak ditemukan ID HTML duplikat.
+[PASS] Enam bab dan 15 soal tetap tersedia di source.
+[PASS] Struktur folder dan referensi CSS/JS tersedia.
+
+BELUM DAPAT DIVERIFIKASI
+------------------------
+[NOT RUN] Pengujian klik end-to-end melalui browser. Browser automation di
+lingkungan pembuatan diblokir oleh kebijakan administrator, sehingga saya
+ tidak menyatakan semua tombol telah lulus pengujian manual browser.
+[NOT RUN] Eksekusi Pyodide nyata sampai runtime selesai dimuat. Fitur ini
+memerlukan akses jaringan ke CDN Pyodide saat pertama kali digunakan.
+
+CHECKLIST PENGUJIAN PENGGUNA DI LIVE SERVER
+-------------------------------------------
+1. Beranda: klik semua tautan sidebar, Mulai Belajar, Lanjutkan Belajar,
+   kartu materi, dan menu mobile.
+2. Materi: buka keenam bab; coba praktik; tandai selesai; gunakan Sebelumnya
+   dan Selanjutnya; refresh dan pastikan progres tersimpan.
+3. Simulasi: acak dan susun algoritma; periksa; jalankan contoh genap/ganjil.
+4. Playground: muat template; jalankan print(1 + 2); coba Tab dan Ctrl+Enter;
+   reset editor; bersihkan output; salin kode.
+5. Latihan: pilih jawaban benar dan salah; coba tombol sebelumnya/selanjutnya;
+   refresh dan pastikan jawaban tersimpan.
+6. Evaluasi: jawab 15 soal; periksa skor dan status; ulangi dan pastikan semua
+   pilihan kembali kosong. Uji nilai >=70 dan <70.
+7. Gamification: selesaikan aktivitas yang belum pernah mendapat XP; pastikan
+   aktivitas yang sama tidak memberi XP lagi.
+8. Pengaturan: ubah tema, refresh, dan pastikan tema tetap tersimpan; simpan
+   profil dan pastikan sapaan dashboard berubah.
+9. Mobile: uji lebar layar ponsel, buka/tutup menu, dan klik kartu serta tombol.
+
+CATATAN
+-------
+Pyodide menggunakan Python sungguhan di browser dan membutuhkan internet
+untuk memuat runtime awal. Penyimpanan localStorage hanya berlaku pada browser
+serta perangkat yang sama; data tidak otomatis tersinkron antarperangkat.
+
+PENYEMPURNAAN VERSI PENGEMBANGAN
+--------------------------------
+1. Materi keenam bab diperluas dengan langkah memahami konsep, penerapan,
+   contoh tambahan, serta rangkuman inti bab.
+2. Ditambahkan pencarian materi berdasarkan judul dan kata kunci seperti
+   algoritma, flowchart, pseudocode, variabel, integer, Python, if-else,
+   for, while, dan iterasi.
+3. Coding Playground dilengkapi syntax highlighting berbasis Highlight.js,
+   nomor baris, sinkronisasi scroll, tiga tantangan bertingkat, petunjuk,
+   solusi, serta pesan error Python yang lebih ramah.
+4. Evaluasi dilengkapi timer 15 menit, pembahasan seluruh soal setelah
+   evaluasi, rekap jawaban, rekomendasi bab, dan visual riwayat enam nilai.
+   Batas kelulusan tetap 70 dan jumlah soal tetap 15.
+5. Ditambahkan halaman Panduan Penggunaan yang menjelaskan dashboard,
+   materi, simulasi, playground, latihan, evaluasi, dan penyimpanan progres.
+
+VALIDASI SOURCE SETELAH UPGRADE
+-------------------------------
+[PASS] node --check js/script.js
+[PASS] HTML berhasil dibaca oleh parser HTML Python.
+[PASS] Seluruh enam bab dan evaluasi 15 soal dipertahankan.
+[NOT RUN] Pengujian klik end-to-end dan eksekusi Pyodide harus dilakukan
+melalui browser/Live Server. Highlight.js dan Pyodide memerlukan internet.

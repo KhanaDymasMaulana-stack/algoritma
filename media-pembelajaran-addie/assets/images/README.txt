@@ -1,0 +1,1 @@
+Folder ini disediakan untuk menyimpan ilustrasi atau gambar tambahan.\nWebsite tetap berjalan tanpa gambar eksternal.\n
